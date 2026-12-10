@@ -3,7 +3,7 @@ name = "spsc-ring-threadsafe"
 authors = [
     {name = "Elias de Jong", email = "elias@fastserial.com"},
 ]
-version = "0.1.1"
+version = "0.1.2"
 description = "A thread-safe SPSC queue, implemented on a ring buffer written in C"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -12,6 +12,8 @@ requires-python = ">=3.14"
 classifiers = [
 	"Development Status :: 4 - Beta",
 	"Intended Audience :: Developers",
+	"Operating System :: POSIX :: Linux",
+	"Operating System :: Microsoft :: Windows",
 	"Programming Language :: C",
 	"Programming Language :: Python :: 3",
 	"Programming Language :: Python :: Implementation :: CPython",
@@ -30,9 +32,8 @@ build-backend = "setuptools.build_meta"
 
 
 [tool.setuptools]
-ext-modules = [
-	{name = "spsc_ring_threadsafe", sources = ["src/spsc_ring_threadsafe.c"]}
-]
+# ext-module sources/flags live in setup.py to express per-platform compile
+# args (MSVC-only /std:c11 /experimental:c11atomics for <stdatomic.h>).
 
 
 [tool.cibuildwheel]

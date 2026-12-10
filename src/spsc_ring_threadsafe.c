@@ -6,9 +6,13 @@
 
 
 
-#ifdef __GNUC__
+#if defined(__GNUC__)
 	_Static_assert(__atomic_always_lock_free(sizeof(_Atomic uint32_t), 0), "32-bit atomics not lock-free");
 	_Static_assert(__atomic_always_lock_free(sizeof(_Atomic uint64_t), 0), "64-bit atomics not lock-free");
+#elif defined(_MSC_VER)
+	/* shortcut: MSVC only ships lock-free atomics for these sizes (no libatomic
+	   fallback exists), and __STDC_NO_ATOMICS__ is not set reliably there */
+	_Static_assert(sizeof(void *) == 8, "x64 only (32-bit atomics assumed lock-free)");
 #else
 	_Static_assert(ATOMIC_INT_LOCK_FREE == 2, "32-bit atomics not lock-free");
 	_Static_assert(ATOMIC_LLONG_LOCK_FREE == 2, "64-bit atomics not lock-free");

@@ -1,10 +1,13 @@
+# Windows build VM
+windows-build/
+
 # Python-generated files
 __pycache__/
 *.py[oc]
 build/
 dist/
 wheels/
-wheelhouse/*
+wheelhouse/
 *.so
 *.egg-info
 
